@@ -2,125 +2,123 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 
 const Header = () => {
-  const [open, setOpen] = useState(false);
-  const [word, setWord] = useState("cliker");
-
-  const dome = () => {
-    setWord("I am now");
-  };
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 px-3 sm:px-6 pt-3 sm:pt-6">
-      <div className="mx-auto w-full max-w-4xl bg-[#0e5571]/95 backdrop-blur-3xl border border-blue-300/60 rounded-2xl">
-        <div className="flex items-center justify-between px-3 sm:px-4 py-3">
-          {/* Logo */}
-          <div className="flex items-center gap-2 pl-1">
-            <div className="w-8 h-8 bg-[#00A8E8] rounded-lg flex items-center justify-center text-white font-bold text-sm">
-              S
-            </div>
-            <span className="text-white font-semibold text-sm sm:text-base">
-              SkyVotes Careers
-            </span>
-          </div>
-
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6">
-            <Link
-              href="#how"
-              className="text-white/75 text-sm hover:text-white transition-colors"
-            >
-              How it works
-            </Link>
-            <Link
-              href="#faqs"
-              className="text-white/75 text-sm hover:text-white transition-colors"
-            >
-              FAQs
-            </Link>
-          </nav>
-
-          {/* Desktop CTAs */}
-          <div className="hidden md:flex items-center gap-2">
-            <Link
-              href="/track"
-              className="text-white/75 text-sm hover:text-white transition-colors px-3"
-            >
-              Track
-            </Link>
-            <Link
-              href="/apply"
-              className="bg-[#00A8E8] hover:bg-[#0096d4] transition-colors text-white text-sm font-semibold px-5 py-2 rounded-xl"
-            >
-              Start Application
-            </Link>
-          </div>
-
-          {/* Mobile toggle */}
-          <button
-            className="md:hidden text-white text-sm px-3 py-2 rounded-lg border border-white/20 "
-            onClick={dome}
-            aria-expanded={open}
-            aria-label="Toggle menu"
+    <div className="win-panel" style={{ marginBottom: 0 }}>
+      {/* Menu Bar */}
+      <div className="win-menubar flex flex-wrap items-center gap-0">
+        <div className="flex items-center gap-1 mr-4 pl-1">
+          {/* Win2K globe icon approximation */}
+          <div
+            style={{
+              width: 16,
+              height: 16,
+              background: "linear-gradient(135deg, #4488cc 0%, #0055aa 100%)",
+              borderRadius: "50%",
+              border: "1px solid #003388",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 8,
+              color: "#fff",
+              fontWeight: "bold",
+            }}
           >
-            {open ? "Close" : word}
-          </button>
+            S
+          </div>
+          <span style={{ fontWeight: "bold", fontSize: 11 }}>SkyVotes Careers</span>
         </div>
 
-        {/* Mobile menu */}
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              key="mobile-menu"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              className="md:hidden border-t border-white/10 px-3 overflow-hidden"
+        <div className="hidden md:flex items-center">
+          <span className="win-menuitem">
+            <Link href="#how" style={{ textDecoration: "none", color: "inherit" }}>
+              How it Works
+            </Link>
+          </span>
+          <span className="win-menuitem">
+            <Link href="#faqs" style={{ textDecoration: "none", color: "inherit" }}>
+              FAQs
+            </Link>
+          </span>
+          <span className="win-menuitem">
+            <Link href="/track" style={{ textDecoration: "none", color: "inherit" }}>
+              Track Application
+            </Link>
+          </span>
+        </div>
+
+        {/* Mobile toggle */}
+        <button
+          className="win-btn md:hidden ml-auto"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-expanded={menuOpen}
+          aria-label="Toggle menu"
+          style={{ minWidth: 60, padding: "2px 8px" }}
+        >
+          Menu
+        </button>
+
+        {/* Desktop CTA */}
+        <div className="hidden md:flex items-center ml-auto gap-2 pr-1">
+          <Link href="/track">
+            <button className="win-btn" style={{ minWidth: 80 }}>
+              Track
+            </button>
+          </Link>
+          <Link href="/apply">
+            <button
+              className="win-btn"
+              style={{
+                background: "#000080",
+                color: "#fff",
+                borderTopColor: "#4444aa",
+                borderLeftColor: "#4444aa",
+                minWidth: 110,
+                fontWeight: "bold",
+              }}
             >
-              <motion.div
-                initial={{ y: -6, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -6, opacity: 0 }}
-                transition={{ duration: 0.18 }}
-                className="flex flex-col gap-2 py-3"
-              >
-                <Link
-                  href="#how"
-                  className="text-white/85 text-sm px-2 py-2 rounded-lg hover:bg-white/10"
-                  onClick={() => setOpen(false)}
-                >
-                  How it works
-                </Link>
-                <Link
-                  href="#faqs"
-                  className="text-white/85 text-sm px-2 py-2 rounded-lg hover:bg-white/10"
-                  onClick={() => setOpen(false)}
-                >
-                  FAQs
-                </Link>
-                <Link
-                  href="/track"
-                  className="text-white/85 text-sm px-2 py-2 rounded-lg hover:bg-white/10"
-                  onClick={() => setOpen(false)}
-                >
-                  Track
-                </Link>
-                <Link
-                  href="/apply"
-                  className="bg-[#00A8E8] hover:bg-[#0096d4] transition-colors text-white text-sm font-semibold px-4 py-2 rounded-xl mt-1 text-center"
-                  onClick={() => setOpen(false)}
-                >
-                  Start Application
-                </Link>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              Start Application
+            </button>
+          </Link>
+        </div>
       </div>
-    </header>
+
+      {/* Mobile menu */}
+      {menuOpen && (
+        <div
+          className="win-inset md:hidden"
+          style={{ padding: "4px 8px", display: "flex", flexDirection: "column", gap: 2 }}
+        >
+          <Link href="#how" className="win-menuitem block" onClick={() => setMenuOpen(false)}>
+            How it Works
+          </Link>
+          <Link href="#faqs" className="win-menuitem block" onClick={() => setMenuOpen(false)}>
+            FAQs
+          </Link>
+          <Link href="/track" className="win-menuitem block" onClick={() => setMenuOpen(false)}>
+            Track Application
+          </Link>
+          <Link href="/apply" onClick={() => setMenuOpen(false)}>
+            <button
+              className="win-btn"
+              style={{
+                background: "#000080",
+                color: "#fff",
+                borderTopColor: "#4444aa",
+                borderLeftColor: "#4444aa",
+                width: "100%",
+                marginTop: 4,
+              }}
+            >
+              Start Application
+            </button>
+          </Link>
+        </div>
+      )}
+    </div>
   );
 };
 

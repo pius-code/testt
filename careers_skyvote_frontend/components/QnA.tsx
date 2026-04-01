@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 
 type QnAProps = {
   question: string;
@@ -13,39 +11,49 @@ const QnA = ({ question, answer }: QnAProps) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+    <article style={{ marginBottom: 4 }}>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="w-full flex items-center justify-between gap-4 px-4 md:px-5 py-4 text-left"
+        className="win-btn"
         aria-expanded={open}
+        style={{
+          width: "100%",
+          textAlign: "left",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 8,
+          padding: "4px 8px",
+          minWidth: "unset",
+          fontWeight: open ? "bold" : "normal",
+          background: open ? "#dce8ff" : "#d4d0c8",
+          borderTopColor: open ? "#aabbff" : "#fff",
+          borderLeftColor: open ? "#aabbff" : "#fff",
+          borderBottomColor: open ? "#000080" : "#404040",
+          borderRightColor: open ? "#000080" : "#404040",
+        }}
       >
-        <h3 className="text-sm md:text-base font-semibold text-slate-900">
-          {question}
-        </h3>
-        <ChevronDown
-          className={`h-5 w-5 text-slate-600 transition-transform duration-200 ${
-            open ? "rotate-180" : ""
-          }`}
-        />
+        <span style={{ fontSize: 11, color: open ? "#000080" : "#000", fontFamily: "Tahoma, 'MS Sans Serif', Arial, sans-serif" }}>
+          {open ? "▼" : "►"}&nbsp;&nbsp;{question}
+        </span>
       </button>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="content"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className="overflow-hidden"
-          >
-            <p className="px-4 md:px-5 pb-4 md:pb-5 text-sm md:text-base leading-relaxed text-slate-700">
-              {answer}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <div
+          className="win-inset"
+          style={{
+            padding: "8px 12px",
+            background: "#fff",
+            marginTop: 0,
+            borderTop: "none",
+          }}
+        >
+          <p style={{ fontSize: 11, lineHeight: 1.6, color: "#333", margin: 0 }}>
+            {answer}
+          </p>
+        </div>
+      )}
     </article>
   );
 };

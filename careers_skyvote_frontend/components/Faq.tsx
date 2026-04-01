@@ -1,8 +1,5 @@
 import React from "react";
-import { Bricolage_Grotesque } from "next/font/google";
 import QnA from "./QnA";
-
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"] });
 
 const faqs = [
   {
@@ -39,27 +36,59 @@ const faqs = [
 
 const Faq = () => {
   return (
-    <section
-      className="w-full bg-white py-14 md:py-20 px-4 sm:px-6 md:px-10"
-      id="faqs"
-    >
-      <div className="mx-auto max-w-4xl">
-        <h2
-          className={`${bricolage.className} text-center text-3xl md:text-4xl font-bold text-slate-900`}
-        >
-          Frequently Asked Questions
-        </h2>
-        <p className="mt-3 text-center text-slate-600 text-sm md:text-base">
-          Quick answers about applications, review, and placement.
-        </p>
+    <section style={{ paddingBottom: 16 }} id="faqs">
+      {/* Window title bar */}
+      <div className="win-titlebar">
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <div
+            style={{
+              width: 14,
+              height: 14,
+              background: "#ffaa00",
+              border: "1px solid #aa6600",
+              borderRadius: 2,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 9,
+              color: "#000",
+              fontWeight: "bold",
+            }}
+          >
+            ?
+          </div>
+          <span>Help — Frequently Asked Questions</span>
+        </div>
+        <div style={{ display: "flex", gap: 2 }}>
+          <span className="win-titlebar-btn">_</span>
+          <span className="win-titlebar-btn">□</span>
+          <span className="win-titlebar-btn" style={{ background: "#cc0000", color: "#fff" }}>✕</span>
+        </div>
+      </div>
 
-        <div className="mt-8 md:mt-10 space-y-3 md:space-y-4">
+      <div className="win-panel" style={{ borderTop: "none", padding: "12px 8px" }}>
+        <div className="win-inset" style={{ padding: "10px 16px", background: "#fff", marginBottom: 12 }}>
+          <h2
+            style={{
+              fontSize: 18,
+              fontWeight: "bold",
+              color: "#000080",
+              borderBottom: "1px solid #808080",
+              paddingBottom: 4,
+              marginBottom: 6,
+              fontFamily: "Tahoma, 'MS Sans Serif', Arial, sans-serif",
+            }}
+          >
+            Frequently Asked Questions
+          </h2>
+          <p style={{ fontSize: 11, color: "#333" }}>
+            Quick answers about applications, review, and placement.
+          </p>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
           {faqs.map((item) => (
-            <QnA
-              key={item.question}
-              question={item.question}
-              answer={item.answer}
-            />
+            <QnA key={item.question} question={item.question} answer={item.answer} />
           ))}
         </div>
       </div>

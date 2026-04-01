@@ -17,7 +17,7 @@ const cards = [
     hoveredLink: "#",
   },
   {
-    heading: "NSS opportunities",
+    heading: "NSS Opportunities",
     hoveredText: "Coming soon, stay tuned!",
     hoveredLink: "#",
   },
@@ -27,9 +27,9 @@ const ExpanderCards = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(0);
 
   return (
-    <div className="w-full">
-      {/* Mobile: no hover, stacked cards */}
-      <div className="md:hidden px-4 space-y-3">
+    <div style={{ width: "100%" }}>
+      {/* Mobile: stacked */}
+      <div className="md:hidden" style={{ display: "flex", flexDirection: "column", gap: 6, padding: "0 4px" }}>
         {cards.map((card) => (
           <InnerExpanderCards
             key={card.heading}
@@ -42,15 +42,20 @@ const ExpanderCards = () => {
         ))}
       </div>
 
-      {/* Desktop: hover expand/shrink */}
-      <div className="hidden md:flex px-10 h-96 w-full gap-3 overflow-hidden">
+      {/* Desktop: expandable columns */}
+      <div
+        className="hidden md:flex"
+        style={{ height: 220, width: "100%", gap: 4, overflow: "hidden", padding: "0 4px" }}
+      >
         {cards.map((card, index) => (
           <div
             key={card.heading}
             onMouseEnter={() => setHoveredIndex(index)}
             onMouseLeave={() => setHoveredIndex(index)}
-            className="min-w-0 overflow-hidden transition-[flex] duration-300 ease-in-out"
             style={{
+              minWidth: 0,
+              overflow: "hidden",
+              transition: "flex 0.25s ease",
               flex: hoveredIndex === null ? 1 : hoveredIndex === index ? 3 : 1,
             }}
           >
